@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search</title>
+  <meta name="description" content="How many LLM judgments can a reviewer accept after one random audit? Explore CARS, read the extended paper, and find code and reproducibility details.">
+  <link rel="canonical" href="https://hidden-confidence.github.io/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="alternate" type="application/x-bibtex" href="citation.bib" title="BibTeX">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search">
+  <meta property="og:description" content="Yanji He, Tao Zhong and Wei Wang · Extended paper, method, results and code availability for CARS.">
+  <meta property="og:url" content="https://hidden-confidence.github.io/">
+  <meta property="og:image" content="https://hidden-confidence.github.io/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hidden Confidence. Certified LLM Judgment via Adaptive Representation Search.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search">
+  <meta name="citation_author" content="He, Yanji">
+  <meta name="citation_author" content="Zhong, Tao">
+  <meta name="citation_author" content="Wang, Wei">
+  <meta name="citation_date" content="2026">
+  <meta name="citation_pdf_url" content="https://hidden-confidence.github.io/paper.pdf">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to abstract</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m6.5 7-5 5 5 5m11-10 5 5-5 5M14 4 10 20"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 3H8a3 3 0 0 0-3 3v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1m6-18h1a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a3 3 0 0 1-3 3h-1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-diagram" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="CARS home"><img src="mark.svg" width="36" height="36" alt="">CARS</a>
+      <nav aria-label="Page sections">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#code">Code</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-inner">
+        <h1 id="title"><span class="display">Hidden <em>Confidence</em><span class="sr">:</span></span>
+          <span class="subtitle">Certified LLM Judgment via Adaptive Representation Search</span></h1>
+        <p class="authors">
+          <span>Yanji He<sup>1</sup></span>
+          <span>Tao Zhong<sup>2</sup></span>
+          <span>Wei Wang<sup>1,3</sup><a class="mail" href="mailto:weiwcs@ust.hk" aria-label="Email Wei Wang, corresponding author" title="Wei Wang · Corresponding author"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup><abbr title="The Hong Kong University of Science and Technology (Guangzhou)">HKUST (Guangzhou)</abbr></span>
+          <span><sup>2</sup><span class="long-name">University of New South Wales</span><abbr class="short-name" title="University of New South Wales">UNSW</abbr></span>
+          <span><sup>3</sup><abbr title="The Hong Kong University of Science and Technology">HKUST</abbr></span>
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="paper.pdf" target="_blank" rel="noopener" aria-label="Read the extended version (PDF, opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Extended version</a>
+          <a class="btn" id="hero-code" href="#code" aria-label="Code and reproducibility, release pending"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code<span class="soon">Pending</span></a>
+          <a class="btn" href="#citation"><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block overview split" id="overview" aria-labelledby="abstract-title">
+      <div class="copy">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>An LLM judge can score a whole batch, but a human auditor can check only a sample. Which judgments can we accept while bounding the average severity of errors among them?</p>
+        <p>We introduce <strong>Certified Adaptive Representation Search (CARS)</strong>. Each candidate combines a representation of a frozen judge, a grade predictor and a score that ranks judgments by expected error. We test all candidates on a single random audit and select the passing rule that covers the most records.</p>
+        <p>Across 300 paired audits of the same batch, CARS accepted <strong>40.7%</strong> of unaudited records on average. We observed no violations of the mean loss limit in these audits. A new batch needs a new audit.</p>
+      </div>
+      <figure class="plot" aria-labelledby="plot-title">
+        <figcaption>
+          <h3 id="plot-title">Acceptance rate</h3>
+          <p>Share of unaudited records accepted</p>
+        </figcaption>
+        <ul class="bars">
+          <li class="ours"><span>CARS</span><i style="--rate:40.7" aria-hidden="true"></i><b>40.7%</b></li>
+          <li><span>Validation-weighted</span><i style="--rate:33.1" aria-hidden="true"></i><b>33.1%</b></li>
+          <li><span>Fixed hybrid</span><i style="--rate:24.6" aria-hidden="true"></i><b>24.6%</b></li>
+          <li><span>Flat correction</span><i style="--rate:20.5" aria-hidden="true"></i><b>20.5%</b></li>
+          <li><span>Token entropy</span><i style="--rate:15.2" aria-hidden="true"></i><b>15.2%</b></li>
+        </ul>
+        <p class="note">Mean over 300 in-distribution audits. In each audit, we sampled 350 source items (5%) across five benchmarks.</p>
+      </figure>
+    </section>
+
+    <section class="wrap block split method" id="method" aria-labelledby="method-title">
+      <div class="copy">
+        <h2 id="method-title">How CARS works</h2>
+        <p>Two grades can have similar token probabilities and very different errors. We use the judge’s hidden states to predict how far a grade might be from the human score.</p>
+        <p>Before the audit, we fix 48 configurations and up to eight thresholds for each. Reviewers draw a random sample of source items without replacement and label every record for each sampled item. All configurations share that audit.</p>
+        <p>Each configuration follows its own sequence of tests, from strict to loose. A failed test stops only that sequence. CARS selects the passing rule with the highest full-batch coverage. If none pass, it returns no certificate.</p>
+        <a class="inline" id="diagram-link" href="framework.webp"><svg class="icon" aria-hidden="true"><use href="#i-diagram"/></svg>View the paper’s method diagram</a>
+      </div>
+      <figure class="demo">
+        <figcaption>
+          <h3>One audit, three example tracks</h3>
+          <p>Step through the thresholds from the paper’s illustration.</p>
+        </figcaption>
+        <div class="tracks" aria-label="Illustrative threshold tests">
+          <div class="axis"><span>Strict</span><span>Loose</span></div>
+          <div class="track" data-track="A" data-passes="3"><b>A</b><span>3 pass, then stop</span></div>
+          <div class="track" data-track="B" data-passes="5"><b>B</b><span>5 pass, then stop</span></div>
+          <div class="track" data-track="C" data-passes="0"><b>C</b><span>Stop on the first test</span></div>
+        </div>
+        <div class="legend" hidden><span><i class="pass"></i>Pass</span><span><i class="fail"></i>Fail</span><span><i></i>Untested</span></div>
+        <div class="controls" hidden>
+          <label for="step">Threshold <output id="step-label" for="step">6</output></label>
+          <input type="range" min="1" max="6" step="1" value="6" id="step" aria-describedby="step-note">
+        </div>
+        <p class="note" id="step-note" aria-live="polite">B stops at the sixth threshold. All three tracks have stopped, so the remaining thresholds stay untested.</p>
+      </figure>
+    </section>
+    <dialog id="diagram" aria-labelledby="diagram-title">
+      <div class="dialog-bar"><h3 id="diagram-title">CARS method diagram</h3><form method="dialog"><button aria-label="Close diagram" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+      <div class="diagram-scroll"><img src="framework.webp" width="2376" height="1514" alt="High token confidence can hide a large loss. Hidden states feed a grade head and an error model. Screening 144 candidates yields 48 tracks. Each uses the same 350 audited source items and an e-value cutoff of 480." loading="lazy"></div>
+      <a class="inline" href="paper.pdf#page=3" target="_blank" rel="noopener">Read the method in the PDF</a>
+    </dialog>
+    <section class="wrap block split results" id="results" aria-labelledby="results-title">
+      <div class="copy">
+        <h2 id="results-title">Why a new batch needs a new audit</h2>
+        <p>On the reference batch, we set the mean normalized loss limit to 0.30. Under the paper’s assumptions, the probability that the audit certifies any rule above that limit is at most 10%. The limit applies to the average across all accepted records, including those in the audit.</p>
+        <p>We also applied the selected rules to new batches without another audit. When both the domain and task changed, the mean loss exceeded the limit in <strong>61 of 300</strong> trials.</p>
+        <div class="links">
+          <a href="paper.pdf#page=6" target="_blank" rel="noopener">Main results</a>
+          <a href="paper.pdf#page=25" target="_blank" rel="noopener">Transfer results</a>
+        </div>
+      </div>
+      <figure class="transfer">
+        <figcaption><h3>Applying the same rule to new data</h3></figcaption>
+        <table>
+          <caption class="sr">CARS acceptance rates and counts of trials above the mean loss limit by evaluation condition</caption>
+          <thead><tr><th scope="col">Evaluation</th><th scope="col">Accepted</th><th scope="col">Over limit</th></tr></thead>
+          <tbody>
+            <tr class="ours"><th scope="row">Audited batch</th><td>40.7%</td><td>0 / 300</td></tr>
+            <tr><th scope="row">New domain</th><td>32.6%</td><td>37 / 300</td></tr>
+            <tr><th scope="row">New task</th><td>31.2%</td><td>45 / 300</td></tr>
+            <tr><th scope="row">Both changes</th><td>29.5%</td><td>61 / 300</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The first row measures acceptance on unaudited records. Transfer rates use fixed dataset weights. Each trial starts with a fresh audit of the reference batch.</p>
+      </figure>
+    </section>
+
+    <section class="wrap block split resources" id="code" aria-labelledby="resources-title">
+      <div class="copy">
+        <h2 id="resources-title">Paper and code</h2>
+        <h3>Extended version</h3>
+        <p>The full paper includes the proofs, experimental setup, ablations and reproducibility details.</p>
+        <a class="inline" href="paper.pdf" download="hidden-confidence.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download PDF</a>
+        <a id="arxiv" class="inline" hidden target="_blank" rel="noopener">Read on arXiv</a>
+        <div id="implementation">
+          <h3>Code <span class="status">Release pending</span></h3>
+          <a class="inline" id="repository" hidden rel="noopener" target="_blank">View the code repository</a>
+          <p>We plan to release the implementation, environment, split manifests and scripts for reproducing the tables and figures.</p>
+        </div>
+      </div>
+      <div class="contents">
+        <h3>In the extended version</h3>
+        <a href="paper.pdf#page=4" target="_blank" rel="noopener">CARS algorithm <span>p. 4</span></a>
+        <a href="paper.pdf#page=11" target="_blank" rel="noopener">Pipeline and proofs <span>p. 11</span></a>
+        <a href="paper.pdf#page=12" target="_blank" rel="noopener">Experimental setup <span>p. 12</span></a>
+        <a href="paper.pdf#page=20" target="_blank" rel="noopener">Ablation studies <span>p. 20</span></a>
+        <a href="paper.pdf#page=27" target="_blank" rel="noopener">Reproducibility <span>p. 27</span></a>
+        <a href="paper.pdf#page=29" target="_blank" rel="noopener">Code availability <span>p. 29</span></a>
+      </div>
+    </section>
+    <section class="wrap block citation" id="citation" aria-labelledby="citation-title">
+      <div class="citation-top">
+        <h2 id="citation-title">Citation</h2>
+        <div class="actions">
+          <a class="inline" href="citation.bib" download="hidden-confidence.bib">Download .bib</a>
+          <button class="btn" type="button" id="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+        </div>
+      </div>
+      <pre tabindex="0" hidden><code id="bibtex"></code></pre>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="28" height="28">CARS</a>
+    <span>Certified Adaptive Representation Search</span>
+    <a class="back" href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
