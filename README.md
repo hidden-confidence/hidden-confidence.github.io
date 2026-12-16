@@ -4,7 +4,7 @@
 
 Yanji He · Tao Zhong · Wei Wang
 
-[Project page](https://hidden-confidence.github.io/) · [Extended paper](https://hidden-confidence.github.io/paper.pdf) · [Code availability](https://hidden-confidence.github.io/#code) · [BibTeX](https://hidden-confidence.github.io/citation.bib)
+[Project page](https://hidden-confidence.github.io/) · [Extended paper](https://arxiv.org/pdf/2612.24822) · [Code availability](https://hidden-confidence.github.io/#code) · [BibTeX](https://hidden-confidence.github.io/citation.bib)
 
 This repository hosts the project website. The research implementation will be linked from the [code section](https://hidden-confidence.github.io/#code) when it is public.
 
@@ -14,9 +14,9 @@ Editors can make every change in a browser. Commit to `main` or merge a pull req
 
 | Task | Open on GitHub | What to change |
 | --- | --- | --- |
-| Add the arXiv preprint | [Edit links.json](https://github.com/hidden-confidence/hidden-confidence.github.io/edit/main/links.json) | Set `arxiv` to the full HTTPS address of the abstract on arxiv.org. |
+| Update the arXiv abstract link | [Edit links.json](https://github.com/hidden-confidence/hidden-confidence.github.io/edit/main/links.json) | Set `arxiv` to the full HTTPS address of the abstract on arxiv.org. |
 | Publish the code link | [Edit links.json](https://github.com/hidden-confidence/hidden-confidence.github.io/edit/main/links.json) | Set `code` to the public HTTPS repository URL. Both Code links update and the pending labels disappear. |
-| Replace the extended paper | [Upload files](https://github.com/hidden-confidence/hidden-confidence.github.io/upload/main) | Upload the new PDF as `paper.pdf` in the repository root. Check the section links in `index.html` if pagination changed. |
+| Replace the local PDF copy | [Upload files](https://github.com/hidden-confidence/hidden-confidence.github.io/upload/main) | Upload the new PDF as `paper.pdf` in the repository root. Check the section links in `index.html` if pagination changed. |
 | Update the citation | [Edit citation.bib](https://github.com/hidden-confidence/hidden-confidence.github.io/edit/main/citation.bib) | The on-page text, copy button and download all use this file. Check the citation metadata in `index.html` as well. |
 | Update authors, text, results or links to PDF pages | [Edit index.html](https://github.com/hidden-confidence/hidden-confidence.github.io/edit/main/index.html) | Keep the author list, figures, numbers, page references and sharing preview in sync with the paper. |
 
